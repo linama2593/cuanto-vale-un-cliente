@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto vale un cliente que vuelve?</title>
+<meta name="description" content="Calculadora gratuita para peluquerías y centros de estética: cuánto vale un cliente que vuelve y qué hacer con ese número.">
+<style>
+  :root {
+    --bg: #faf7f4;
+    --card: #ffffff;
+    --ink: #2b2522;
+    --muted: #6f6460;
+    --accent: #b5563f;
+    --accent-soft: #f6e6e0;
+    --line: #e8e0da;
+    --ok: #3f7a5a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    font-size: 17px;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 18px 60px; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: 8px 0 10px; }
+  h2 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 12px; }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .progress { height: 6px; background: var(--line); border-radius: 3px; margin: 6px 0 22px; overflow: hidden; }
+  .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .25s; }
+
+  .option {
+    display: block; width: 100%; text-align: left;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+    padding: 14px 16px; margin: 0 0 10px; font: inherit; color: inherit; cursor: pointer;
+  }
+  .option:hover { border-color: var(--accent); }
+  .option.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .option .hint { display: block; font-size: 0.85rem; color: var(--muted); }
+
+  label.field { display: block; margin: 0 0 14px; }
+  label.field span { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+  input[type=number] {
+    width: 100%; font: inherit; padding: 12px 14px;
+    border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--card);
+  }
+  input[type=number]:focus { outline: none; border-color: var(--accent); }
+
+  .btn {
+    display: inline-block; font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--accent); color: #fff; border: none; border-radius: 999px;
+    padding: 13px 26px; margin-top: 8px;
+  }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--accent); padding-left: 0; padding-right: 0; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .error { color: var(--accent); font-size: 0.9rem; min-height: 1.2em; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 18px 14px; margin: 0 0 16px;
+  }
+  .card.notice { background: var(--accent-soft); border-color: transparent; }
+  .big { font-size: 1.7rem; font-weight: 700; line-height: 1.2; margin: 4px 0 8px; }
+  .big small { font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .todo {
+    border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 10px;
+  }
+  .todo strong { color: var(--ok); }
+  .inline-inputs { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .inline-inputs label { flex: 1 1 140px; font-size: 0.9rem; }
+  .inline-inputs input { margin-top: 4px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+  .chip {
+    font: inherit; font-size: 0.9rem; cursor: pointer; background: var(--card);
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; color: inherit;
+  }
+  .chip.selected { border-color: var(--accent); background: var(--accent-soft); }
+  details { margin: 6px 0 16px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details ul { padding-left: 20px; }
+  footer { margin-top: 28px; font-size: 0.85rem; color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Intro -->
+  <section class="screen active" id="s-intro">
+    <h1>¿Cuánto vale un cliente que vuelve?</h1>
+    <p>Para peluquerías y centros de estética. Responde 5 preguntas cortas y sabrás cuánto te deja un cliente fijo y qué puedes hacer con ese número: cuánto ofrecer para que vuelvan, si te compensa una tarjeta de fidelidad y cuánto gastar para atraer clientes nuevos.</p>
+    <p class="muted small">Tardas unos dos minutos. No hace falta registrarse. Lo que escribes no sale de tu móvil ni de tu ordenador: no se guarda ni se envía a ningún sitio.</p>
+    <button class="btn" data-go="1">Empezar</button>
+  </section>
+
+  <!-- Questions -->
+  <section class="screen" id="s-q">
+    <div class="progress"><div id="bar"></div></div>
+    <div id="q-body"></div>
+    <div class="error" id="q-error"></div>
+    <div class="nav">
+      <button class="btn ghost" id="q-back">← Atrás</button>
+      <button class="btn" id="q-next">Siguiente</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen" id="s-results">
+    <h1>Tus resultados</h1>
+    <p class="muted small">Damos dos cifras: la <b>prudente</b> y la <b>probable</b>. Para decidir usamos la prudente: si te equivocas, que sea quedándote corta.</p>
+    <div id="results"></div>
+
+    <details>
+      <summary>Cómo lo calculamos</summary>
+      <ul class="small">
+        <li><b>Lo que te deja una visita</b> = precio menos materiales y lo que pagas a quien hace el servicio. No restamos el alquiler, la luz ni otros gastos fijos, porque un cliente más no los hace subir. Para estas decisiones solo cuenta lo que gastas en cada visita.</li>
+        <li><b>Un cliente fijo</b> = lo que te deja una visita × visitas al año × años que se queda.</li>
+        <li><b>Un cliente nuevo</b> = lo que te deja su primera visita + (probabilidad de que vuelva × lo que vale un cliente fijo). Suponemos que quien vuelve una segunda vez se convierte en fijo. Es una simplificación: por eso la cifra prudente usa el extremo bajo de cada respuesta.</li>
+        <li>Cada respuesta que eliges es un rango (por ejemplo, "1 a 2 años"). La cifra prudente usa el extremo bajo de todos los rangos a la vez; la probable, el punto medio.</li>
+        <li>Si respondes "No lo sé", usamos un rango amplio y te lo decimos.</li>
+        <li>No descontamos el valor del dinero en el tiempo ni otros efectos. Preferimos un cálculo que se entiende en una frase.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>De dónde salen las cifras de referencia</summary>
+      <p class="small">La única cifra externa que usamos es cuántos clientes nuevos vuelven una segunda vez. Viene de un informe de Boulevard, una empresa de software para salones de EE. UU., con datos de más de 2.500 negocios entre 2022 y 2023: de media vuelven 45 de cada 100 clientes nuevos, y 70 de cada 100 en el 10 % de salones que mejor lo hacen. No hemos encontrado datos de España ni de Europa, así que tómalo solo como orientación.
+      <a href="https://www.joinblvd.com/newsroom/boulevard-report-reveals-top-performing-salons-retain-56-percent-more-first-time-visitora" target="_blank" rel="noopener">Ver la fuente</a>.</p>
+      <p class="small">Los rangos de las respuestas (por ejemplo, qué parte del precio se va en materiales) son estimaciones nuestras para poder calcular sin pedirte cifras exactas. Si conoces tus cifras, ponlas tú.</p>
+    </details>
+
+    <button class="btn ghost" id="restart">Cambiar mis respuestas</button>
+
+    <footer id="footer">
+      <p>Herramienta gratuita hecha por Ekology. Es una estimación para ayudarte a decidir, no una promesa de resultados.</p>
+      <p id="footer-link"></p>
+    </footer>
+  </section>
+
+</main>
+
+<script>
+// ---------- Settings ----------
+// Instagram link for the closing call to action. Leave empty to hide it.
+const INSTAGRAM_URL = "https://www.instagram.com/ekology.data.consulting/";
+const INSTAGRAM_HANDLE = "@ekology.data.consulting";
+
+// ---------- Questions ----------
+// Each option maps to a range [low, high].
+const QUESTIONS = [
+  {
+    id: "ticket",
+    type: "money",
+    title: "¿Cuánto cobras por tu servicio más habitual?",
+    help: "El precio que paga el cliente, en euros. Si tienes varios servicios, pon el que más haces.",
+  },
+  {
+    id: "cost",
+    type: "choice",
+    title: "De lo que cobras por ese servicio, ¿qué parte se te va en materiales y en pagar a quien lo hace?",
+    help: "Si lo haces tú, cuenta solo los materiales.",
+    options: [
+      { label: "Casi nada", hint: "Lo hago yo y gasto pocos materiales", range: [0.10, 0.20] },
+      { label: "Una parte pequeña", hint: "Más o menos una cuarta parte", range: [0.20, 0.35] },
+      { label: "Más o menos la mitad", range: [0.40, 0.55] },
+      { label: "Más de la mitad", range: [0.55, 0.70] },
+      { label: "Prefiero poner las cifras", exact: true },
+    ],
+  },
+  {
+    id: "freq",
+    type: "choice",
+    title: "Un cliente fijo, ¿cada cuánto viene?",
+    help: "Piensa en tus clientes de siempre.",
+    options: [
+      { label: "Cada 2 o 3 semanas", range: [17, 26] },
+      { label: "Cada mes", range: [10, 12] },
+      { label: "Cada mes y medio", range: [7, 9] },
+      { label: "Cada 2 o 3 meses", range: [4, 6] },
+      { label: "2 o 3 veces al año", range: [2, 3] },
+    ],
+  },
+  {
+    id: "years",
+    type: "choice",
+    title: "Tus clientes fijos, ¿cuánto tiempo suelen quedarse?",
+    help: "Desde que se hacen fijos hasta que dejan de venir.",
+    options: [
+      { label: "Menos de 1 año", range: [0.5, 1] },
+      { label: "De 1 a 2 años", range: [1, 2] },
+      { label: "De 2 a 5 años", range: [2, 5] },
+      { label: "Más de 5 años", range: [5, 8] },
+      { label: "No lo sé", range: [1, 5], unknown: true },
+    ],
+  },
+  {
+    id: "ret",
+    type: "choice",
+    title: "Piensa en los últimos 10 clientes nuevos que recuerdes. ¿Cuántos han vuelto?",
+    help: "Los que vinieron por primera vez y después volvieron al menos una vez más.",
+    options: [
+      { label: "Casi ninguno", hint: "0 o 1", range: [0.05, 0.15] },
+      { label: "Unos pocos", hint: "2 o 3", range: [0.20, 0.30] },
+      { label: "Más o menos la mitad", hint: "4 a 6", range: [0.40, 0.60] },
+      { label: "La mayoría", hint: "7 o más", range: [0.70, 0.90] },
+      { label: "No lo sé", range: [0.30, 0.60], unknown: true },
+    ],
+  },
+];
+
+const answers = {};   // id -> option index or value
+let step = 0;
+
+// ---------- Helpers ----------
+const $ = (s) => document.querySelector(s);
+const eur = (x) => Math.round(x).toLocaleString("es-ES") + " €";
+const num1 = (x) => x.toLocaleString("es-ES", { maximumFractionDigits: 1, minimumFractionDigits: 0 });
+const mid = (r) => (r[0] + r[1]) / 2;
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+// ---------- Question screens ----------
+function renderQuestion() {
+  const q = QUESTIONS[step];
+  $("#bar").style.width = ((step + 1) / QUESTIONS.length) * 100 + "%";
+  $("#q-error").textContent = "";
+  let html = `<p class="muted small">Pregunta ${step + 1} de ${QUESTIONS.length}</p>
+              <h2>${q.title}</h2><p class="muted small">${q.help}</p>`;
+
+  if (q.type === "money") {
+    const v = answers.ticket ?? "";
+    html += `<label class="field"><span>Precio en euros</span>
+             <input type="number" id="in-ticket" inputmode="decimal" min="1" step="0.5" value="${v}" placeholder="Por ejemplo, 35"></label>`;
+  } else {
+    q.options.forEach((o, i) => {
+      const sel = answers[q.id] === i ? " selected" : "";
+      html += `<button class="option${sel}" data-opt="${i}">${o.label}${o.hint ? `<span class="hint">${o.hint}</span>` : ""}</button>`;
+    });
+    if (q.id === "cost" && answers.cost === 4) {
+      const m = answers.costMat ?? "", c = answers.costCom ?? "";
+      html += `<label class="field"><span>Materiales por servicio (€)</span>
+               <input type="number" id="in-mat" inputmode="decimal" min="0" step="0.5" value="${m}" placeholder="Por ejemplo, 4"></label>
+               <label class="field"><span>Lo que pagas a quien lo hace (% del precio; 0 si lo haces tú)</span>
+               <input type="number" id="in-com" inputmode="decimal" min="0" max="100" step="1" value="${c}" placeholder="Por ejemplo, 40"></label>`;
+    }
+  }
+  $("#q-body").innerHTML = html;
+  $("#q-back").style.visibility = "visible";
+
+  $("#q-body").querySelectorAll(".option").forEach((b) =>
+    b.addEventListener("click", () => {
+      answers[q.id] = Number(b.dataset.opt);
+      const exact = q.options[answers[q.id]].exact;
+      if (exact) { renderQuestion(); const f = $("#in-mat"); if (f) f.focus(); return; }
+      next();
+    })
+  );
+  const t = $("#in-ticket");
+  if (t) {
+    t.focus();
+    t.addEventListener("keydown", (e) => { if (e.key === "Enter") next(); });
+  }
+}
+
+function validate() {
+  const q = QUESTIONS[step];
+  if (q.type === "money") {
+    const v = parseFloat(($("#in-ticket").value || "").replace(",", "."));
+    if (!(v > 0)) return "Escribe un precio mayor que 0.";
+    answers.ticket = v;
+    return "";
+  }
+  if (answers[q.id] === undefined) return "Elige una opción.";
+  if (q.id === "cost" && answers.cost === 4) {
+    const m = parseFloat(($("#in-mat").value || "0").replace(",", "."));
+    const c = parseFloat(($("#in-com").value || "0").replace(",", "."));
+    if (!(m >= 0) || !(c >= 0) || c > 100) return "Revisa las cifras: materiales en euros y comisión entre 0 y 100.";
+    answers.costMat = m; answers.costCom = c;
+    if (m + (answers.ticket * c) / 100 >= answers.ticket) return "Con esas cifras no te queda nada de cada visita. Revisa los números.";
+  }
+  return "";
+}
+
+function next() {
+  const err = validate();
+  if (err) { $("#q-error").textContent = err; return; }
+  if (step < QUESTIONS.length - 1) { step++; renderQuestion(); }
+  else { renderResults(); show("#s-results"); }
+}
+
+$("#q-next").addEventListener("click", next);
+$("#q-back").addEventListener("click", () => {
+  if (step === 0) { show("#s-intro"); return; }
+  step--; renderQuestion();
+});
+document.querySelector("[data-go]").addEventListener("click", () => { step = 0; renderQuestion(); show("#s-q"); });
+$("#restart").addEventListener("click", () => { step = 0; renderQuestion(); show("#s-q"); });
+
+// ---------- Model ----------
+function model() {
+  const T = answers.ticket;
+  let costRange;
+  if (answers.cost === 4) {
+    const share = (answers.costMat + (T * answers.costCom) / 100) / T;
+    costRange = [share, share];
+  } else {
+    costRange = QUESTIONS[1].options[answers.cost].range;
+  }
+  const fR = QUESTIONS[2].options[answers.freq].range;
+  const yOpt = QUESTIONS[3].options[answers.years];
+  const pOpt = QUESTIONS[4].options[answers.ret];
+
+  // margin per visit: cautious = higher cost share
+  const m = { c: T * (1 - costRange[1]), l: T * (1 - mid(costRange)) };
+  const f = { c: fR[0], l: mid(fR) };
+  const y = { c: yOpt.range[0], l: mid(yOpt.range) };
+  const p = { c: pOpt.range[0], l: mid(pOpt.range), hi: pOpt.range[1] };
+
+  const VR = { c: m.c * f.c * y.c, l: m.l * f.l * y.l };
+  const VN = { c: m.c + p.c * VR.c, l: m.l + p.l * VR.l };
+  return { T, m, f, y, p, VR, VN, unknownRet: !!pOpt.unknown, unknownYears: !!yOpt.unknown };
+}
+
+// Welcome offer: discount d on the 2nd visit, given to every new client who returns.
+// Break-even extra returners per new client: d * p / (VR - d). Cautious: low VR, high p.
+function offerBreakEven(M, d) {
+  const VR = M.VR.c, p = M.p.hi;
+  if (d >= VR) return null;
+  return (d * p) / (VR - d);
+}
+
+// Loyalty card: reward worth R every N visits.
+// Break-even extra visits per regular per year: (f*R/N) / (m - R/N). Cautious margin, likely frequency.
+function loyaltyBreakEven(M, N, R) {
+  const m = M.m.c, f = M.f.l, perVisit = R / N;
+  if (m <= perVisit) return null;
+  return { extra: (f * perVisit) / (m - perVisit), f };
+}
+
+// ---------- Results ----------
+let offerD, cardN, cardR;
+
+function renderResults() {
+  const M = model();
+  if (offerD === undefined) offerD = Math.max(1, Math.round(M.T * 0.2));
+  if (cardN === undefined) cardN = 10;
+  if (cardR === undefined) cardR = Math.round(M.T);
+
+  let html = "";
+
+  // Card 0: unknowns
+  if (M.unknownRet || M.unknownYears) {
+    const what = [];
+    if (M.unknownRet) what.push("cuántos clientes nuevos vuelven");
+    if (M.unknownYears) what.push("cuánto tiempo se quedan tus clientes fijos");
+    html += `<div class="card notice">
+      <h3>Antes de nada: te falta un dato importante</h3>
+      <p>No saber ${what.join(" ni ")} es muy normal. Pero ${M.unknownRet ? "cuántos clientes nuevos vuelven es probablemente el número más importante de tu negocio" : "es un dato que cambia mucho el resultado"}. Hemos usado un rango amplio, así que tus resultados son menos precisos.</p>
+      <div class="todo"><strong>Qué hacer:</strong> ${M.unknownRet
+        ? "dedica diez minutos a tu agenda. Apunta los clientes que vinieron por primera vez hace unos 3 meses y marca cuáles han vuelto. Vuelve a hacer el cálculo con ese número."
+        : "mira en tu agenda cuánto tiempo llevan viniendo cinco de tus clientes fijos y cuántos de los que venían hace un par de años siguen viniendo. Vuelve a hacer el cálculo."}</div>
+    </div>`;
+  }
+
+  // Card 1: value
+  html += `<div class="card">
+    <h3>1. Lo que vale un cliente que vuelve</h3>
+    <p class="big">${eur(M.VR.c)} <small>a ${eur(M.VR.l)}</small></p>
+    <p>Es lo que te deja de beneficio un cliente fijo mientras sigue viniendo (prudente a probable). Un cliente <b>nuevo</b> vale de media entre <b>${eur(M.VN.c)}</b> y <b>${eur(M.VN.l)}</b>, porque no todos vuelven.</p>
+    <p class="muted small">Cada visita te deja ${Math.round(M.m.c) === Math.round(M.m.l) ? "unos " + eur(M.m.c) : "entre " + eur(M.m.c) + " y " + eur(M.m.l)} después de materiales y comisiones. Un cliente fijo viene unas ${num1(M.f.l)} veces al año.</p>
+    <div class="todo"><strong>Qué hacer este mes:</strong> cuando un cliente nuevo termine, ofrécele reservar la siguiente cita antes de irse. Lo que te juegas en ese momento no es un servicio de ${eur(M.T)}: es un cliente que puede dejarte ${eur(M.VR.c)} o más.</div>
+  </div>`;
+
+  // Card 3 (shown as 2): welcome offer
+  const be = offerBreakEven(M, offerD);
+  let offerText;
+  if (be === null) {
+    offerText = `<p>Un descuento de ${eur(offerD)} es más de lo que vale un cliente fijo en el cálculo prudente. No te compensa: prueba con menos.</p>`;
+  } else {
+    const per100 = be * 100;
+    const shown = per100 < 1 ? "menos de 1" : num1(Math.ceil(per100 * 10) / 10);
+    const feasible = M.p.hi + be <= 1;
+    offerText = `<p class="big">${shown} <small>clientes más de cada 100 nuevos</small></p>
+      <p>Un descuento de <b>${eur(offerD)}</b> en la segunda visita compensa si consigue que vuelvan al menos ${shown} clientes más de cada 100 nuevos. ${feasible ? "Como solo te cuesta dinero cuando el cliente vuelve, es una prueba barata." : "Con tus respuestas es muy difícil llegar a eso: prueba con un descuento más pequeño."}</p>`;
+  }
+  html += `<div class="card">
+    <h3>2. La oferta de bienvenida que te puedes permitir</h3>
+    <p class="muted small">Una oferta para la <b>segunda</b> visita, por ejemplo "${eur(offerD)} menos si reservas tu próxima cita antes de irte". La reciben todos los clientes nuevos que vuelven, también los que habrían vuelto igual; eso ya está contado.</p>
+    <div class="inline-inputs"><label>Descuento en euros<input type="number" id="in-offer" min="1" step="1" value="${offerD}"></label></div>
+    ${offerText}
+    <div class="todo"><strong>Qué hacer este mes:</strong> prueba la oferta durante 2 meses. Cuenta cuántos de cada 10 clientes nuevos vuelven y compáralo con los 2 meses anteriores.</div>
+  </div>`;
+
+  // Card 4 (shown as 3): loyalty card
+  const lb = loyaltyBreakEven(M, cardN, cardR);
+  let loyText;
+  if (lb === null) {
+    loyText = `<p>Con esta tarjeta regalas más de lo que te deja cada visita. No te compensa nunca, vengan lo que vengan. Prueba con un premio más pequeño o con más visitas.</p>`;
+  } else {
+    const pct = (lb.extra / lb.f) * 100;
+    loyText = `<p class="big">${num1(lb.extra)} <small>visitas más al año por cliente</small></p>
+      <p>Esta tarjeta compensa si cada cliente fijo viene ${num1(lb.extra)} veces más al año: de ${num1(lb.f)} a ${num1(lb.f + lb.extra)} visitas (un ${Math.round(pct)} % más).</p>`;
+  }
+  const small = Math.max(1, Math.round(M.T * 0.3));
+  html += `<div class="card">
+    <h3>3. ¿Te compensa una tarjeta de fidelidad?</h3>
+    <p class="muted small">Elige el premio y cada cuántas visitas lo das. Contamos el premio a precio completo, que es lo prudente.</p>
+    <div class="chips">
+      <button class="chip${cardR === Math.round(M.T) ? " selected" : ""}" data-r="${Math.round(M.T)}">Un servicio gratis (${eur(M.T)})</button>
+      <button class="chip${cardR === small ? " selected" : ""}" data-r="${small}">Un detalle de ${eur(small)}</button>
+    </div>
+    <div class="inline-inputs">
+      <label>Premio en euros<input type="number" id="in-r" min="1" step="1" value="${cardR}"></label>
+      <label>Cada cuántas visitas<input type="number" id="in-n" min="2" step="1" value="${cardN}"></label>
+    </div>
+    ${loyText}
+    <p class="muted small">Nadie sabe de antemano cuánto aumenta las visitas una tarjeta. Las cifras que publican las apps de fidelización vienen de ellas mismas y no dicen de dónde salen.</p>
+    <div class="todo"><strong>Qué hacer este mes:</strong> si te animas, empieza con un premio pequeño, que exige mucho menos para compensar. Apunta cuántas veces vienen tus clientes fijos antes y después de empezar.</div>
+  </div>`;
+
+  // Card 6 (shown as 4): acquisition ceiling
+  html += `<div class="card">
+    <h3>4. Lo máximo que puedes gastar para atraer a un cliente nuevo</h3>
+    <p class="big">${eur(M.VN.c)} <small>por cliente nuevo</small></p>
+    <p>Es lo que te deja de media un cliente nuevo en el cálculo prudente. Si atraer a cada uno te cuesta más, pierdes dinero aunque llenes la agenda.</p>
+    <div class="todo"><strong>Qué hacer este mes:</strong> si pagas anuncios, promociones o una plataforma de reservas que cobra por cliente nuevo, divide lo que gastaste el mes pasado entre los clientes nuevos que llegaron por ahí. Si pasa de ${eur(M.VN.c)}, revisa ese gasto.</div>
+  </div>`;
+
+  $("#results").innerHTML = html;
+
+  // live inputs
+  const bind = (sel, fn) => { const el = $(sel); if (el) el.addEventListener("change", fn); };
+  bind("#in-offer", (e) => { const v = Number(e.target.value); if (v > 0) { offerD = v; renderResults(); } });
+  bind("#in-r", (e) => { const v = Number(e.target.value); if (v > 0) { cardR = v; renderResults(); } });
+  bind("#in-n", (e) => { const v = Math.round(Number(e.target.value)); if (v >= 2) { cardN = v; renderResults(); } });
+  document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { cardR = Number(c.dataset.r); renderResults(); }));
+}
+
+if (INSTAGRAM_URL) {
+  $("#footer-link").innerHTML = `¿Quieres más ideas así para tu negocio? Síguenos en Instagram: <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener">${INSTAGRAM_HANDLE}</a>`;
+}
+</script>
+</body>
+</html>
