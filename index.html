@@ -106,7 +106,8 @@
   .t-sum { text-align: right; }
   .t-num { display: block; font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--crema); font-variant-numeric: lining-nums tabular-nums; }
   .t-per { display: block; font-size: 0.9rem; color: var(--sobre-bosque); margin-top: 4px; }
-  .t-cap { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.85rem; color: var(--sobre-bosque); }
+  .t-cap { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--sobre-bosque); }
+  .t-lab { grid-column: 1 / -1; margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--crema); }
   @media (prefers-reduced-motion: no-preference) { .t-stamps i { transition: background .2s, transform .2s; } .t-stamps i.on { animation: stamp .28s ease-out; } }
   @keyframes stamp { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
   .gets { list-style: none; padding: 0; margin: 26px 0 34px; border-top: 1px solid rgba(245,240,230,.22); }
@@ -316,10 +317,11 @@
     <img class="logo" src="assets/ekology-wordmark-crema.svg" alt="Ekology Analytics" width="200" height="80">
     <h1 id="t-intro">¿Cuánto ganas de verdad con un cliente que repite?</h1>
     <p class="lead">Lo que te queda después de pagar materiales y comisiones.</p>
-    <div class="teaser" role="img" aria-label="Ejemplo: un servicio que te deja 20 euros y un cliente que vuelve cada mes y medio suman 160 euros en un año.">
+    <div class="teaser" role="img" aria-label="Ejemplo: cada servicio te deja 20 euros después de materiales y comisiones. El cliente vuelve cada mes y medio, 8 veces al año. 8 visitas por 20 euros son 160 euros que ganas de verdad en un año con ese cliente.">
+      <p class="t-lab" aria-hidden="true">Ejemplo</p>
       <div class="t-stamps" id="t-stamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="t-sum" aria-hidden="true"><span class="t-num" id="t-num">160 €</span><span class="t-per" id="t-per">en un año</span></div>
-      <p class="t-cap">Ejemplo: un servicio que te deja 20 € y un cliente que vuelve cada mes y medio.</p>
+      <div class="t-sum" aria-hidden="true"><span class="t-num" id="t-num">160 €</span><span class="t-per" id="t-per">ganas en un año</span></div>
+      <p class="t-cap" aria-hidden="true">Cada servicio te deja 20&nbsp;€ después de materiales y comisiones. El cliente vuelve cada mes y medio: 8 visitas al año. 8&nbsp;×&nbsp;20&nbsp;€&nbsp;=&nbsp;160&nbsp;€ que ganas de verdad con ese cliente en un año.</p>
     </div>
     </div>
     <div class="col-b">
@@ -918,7 +920,7 @@ document.querySelectorAll(".todo h3").forEach((h) => h.insertAdjacentHTML("after
 (function teaser() {
   const stamps = document.querySelectorAll("#t-stamps i");
   const num = $("#t-num"), per = $("#t-per");
-  const finish = () => { stamps.forEach((s) => s.classList.add("on")); num.textContent = eur(160); per.textContent = "en un año"; };
+  const finish = () => { stamps.forEach((s) => s.classList.add("on")); num.textContent = eur(160); per.textContent = "ganas en un año"; };
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finish(); return; }
   stamps.forEach((s) => s.classList.remove("on"));
   num.textContent = eur(0); per.textContent = "0 visitas";
@@ -927,7 +929,7 @@ document.querySelectorAll(".todo h3").forEach((h) => h.insertAdjacentHTML("after
     stamps[i].classList.add("on");
     i++;
     num.textContent = eur(20 * i);
-    per.textContent = i === stamps.length ? "en un año" : `${i} ${i === 1 ? "visita" : "visitas"}`;
+    per.textContent = i === stamps.length ? "ganas en un año" : `${i} ${i === 1 ? "visita" : "visitas"}`;
     if (i < stamps.length) setTimeout(tick, 380);
   }, 600);
 })();
