@@ -72,14 +72,38 @@
   #s-intro { background: var(--bosque); color: var(--crema); min-height: 100vh; min-height: 100svh; }
   #s-intro .wrap { padding-top: 34px; padding-bottom: 48px; }
   .logo { display: block; width: 136px; height: auto; }
-  #s-intro .logo { margin-bottom: 56px; }
+  #s-intro .logo { width: 200px; margin-bottom: 52px; }
   #s-intro h1 {
     color: var(--crema); font-size: clamp(2.3rem, 9vw, 3.2rem); line-height: 1.04;
     letter-spacing: -0.01em; margin-bottom: 22px; font-weight: 450;
   }
   #s-intro .lead { font-size: 1.12rem; max-width: 30rem; }
+  #s-intro .lead2 { font-size: 1.05rem; margin: 26px 0 0; }
+  .gets { margin-top: 12px !important; }
+  .teaser {
+    border: 1px solid rgba(245,240,230,.28); border-radius: 14px; padding: 16px 18px 14px; margin: 22px 0 0;
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 16px;
+  }
+  .t-stamps { display: grid; grid-template-columns: repeat(4, 26px); gap: 8px; }
+  .t-stamps i { width: 26px; height: 26px; border-radius: 50%; border: 1.5px dashed rgba(245,240,230,.45); }
+  .t-stamps i.on { border: 0; background: var(--crema); position: relative; }
+  .t-stamps i.on::after {
+    content: ""; position: absolute; left: 9px; top: 6px; width: 6px; height: 11px;
+    border-right: 2px solid var(--bosque); border-bottom: 2px solid var(--bosque); transform: rotate(45deg);
+  }
+  .t-sum { text-align: right; }
+  .t-num { display: block; font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--crema); font-variant-numeric: lining-nums tabular-nums; }
+  .t-per { display: block; font-size: 0.9rem; color: var(--sobre-bosque); margin-top: 4px; }
+  .t-cap { grid-column: 1 / -1; margin: 4px 0 0; font-size: 0.85rem; color: var(--sobre-bosque); }
+  @media (prefers-reduced-motion: no-preference) { .t-stamps i { transition: background .2s, transform .2s; } .t-stamps i.on { animation: stamp .28s ease-out; } }
+  @keyframes stamp { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
   .gets { list-style: none; padding: 0; margin: 26px 0 34px; border-top: 1px solid rgba(245,240,230,.22); }
   .gets li { padding: 11px 0; border-bottom: 1px solid rgba(245,240,230,.22); }
+  @media (min-width: 900px) {
+    #s-intro .wrap { max-width: 66rem; padding-top: 44px; }
+    .intro-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: end; }
+    #s-intro .col-b .lead2 { margin-top: 0; }
+  }
   #s-intro .fine { color: var(--sobre-bosque); font-size: 0.92rem; margin-top: 22px; max-width: 28rem; }
 
   /* ---------- Questions ---------- */
@@ -158,20 +182,54 @@
     background: var(--tinte); color: var(--tinta); border-radius: 12px;
     padding: 16px 18px; margin: 20px 0 0;
   }
+  .todo { border-left: 5px solid var(--bosque); border-radius: 4px 12px 12px 4px; }
+  .todo h3, .decision .todo h3 { display: flex; align-items: center; gap: 8px; }
+  .todo h3 svg { flex: none; width: 20px; height: 20px; }
   .todo h3, .decision .todo h3 { font-family: var(--sans); font-size: 1rem; font-weight: 700; color: var(--bosque); margin-bottom: 4px; }
   .todo p { margin: 0; }
+  .todo .steps-list { margin: 4px 0 8px; padding-left: 20px; }
+  .todo .steps-list li { margin-bottom: 4px; }
 
   .unknown { background: var(--papel); border: 1.5px solid var(--bosque); border-radius: 12px; padding: 16px 18px; margin: 28px 0 0; }
   .unknown h3 { font-size: 1.25rem; margin-bottom: 6px; }
 
   .decisions { padding-top: 40px; }
   .decisions > h2 { font-size: 1.15rem; font-family: var(--sans); font-weight: 600; color: var(--gris); margin-bottom: 4px; }
-  .decision { padding: 30px 0 34px; border-bottom: 1px solid var(--linea); }
-  .decision:last-of-type { border-bottom: 0; }
-  .decision h3 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 14px; }
+  details.decision { margin: 0; border-bottom: 1px solid var(--linea); }
+  details.decision:first-of-type { border-top: 1px solid var(--linea); margin-top: 14px; }
+  details.decision > summary {
+    list-style: none; display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center;
+    padding: 20px 0; margin: 0; cursor: pointer; color: inherit; font-weight: inherit;
+  }
+  details.decision > summary::-webkit-details-marker { display: none; }
+  details.decision > summary::after {
+    content: ""; grid-column: 2; grid-row: 1 / span 2; width: 11px; height: 11px;
+    border-right: 2px solid var(--bosque); border-bottom: 2px solid var(--bosque); transform: rotate(45deg); margin: -6px 4px 0;
+  }
+  details.decision[open] > summary::after { transform: rotate(-135deg); margin-top: 6px; }
+  details.decision > summary .q { font-family: var(--serif); font-size: 1.4rem; line-height: 1.2; color: var(--bosque); font-weight: 500; }
+  details.decision > summary .gist { grid-column: 1; margin-top: 8px; color: var(--tinta); line-height: 1.45; }
+  details.decision[open] > summary .gist { display: none; }
+  details.decision .inside { padding: 0 0 30px; }
+  details.decision .inside > details { margin-top: 14px; }
+
   .answer { font-size: 1.15rem; line-height: 1.5; margin-bottom: 8px; }
   .answer .fig { font-size: 1.6rem; color: var(--bosque); font-weight: 500; }
 
+  .ba { margin: 6px 0 18px; }
+  .ba figcaption { font-size: 0.9rem; color: var(--gris); margin-bottom: 10px; }
+  .ba-row { margin-bottom: 12px; }
+  .ba-lab { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 4px; }
+  .ba-lab .fig { font-size: 1.15rem; color: var(--bosque); }
+  .ba-track { display: flex; height: 14px; gap: 2px; }
+  .ba-base { height: 14px; background: #6E8F7C; border-radius: 0 0 0 0; }
+  .ba-extra { height: 14px; background: var(--bosque); border-radius: 0 4px 4px 0; min-width: 4px; }
+  .ba-row:first-of-type .ba-base { border-radius: 0 4px 4px 0; }
+  .ba-key { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.85rem; color: var(--gris); }
+  .ba-key li { display: flex; align-items: center; gap: 6px; }
+  .ba-key i { width: 11px; height: 11px; border-radius: 3px; background: #6E8F7C; display: inline-block; }
+  .ba-key i.x { background: var(--bosque); }
+  @media (prefers-reduced-motion: no-preference) { .ba-base, .ba-extra { transition: width .35s ease; } }
   .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--linea); border-radius: 12px; background: var(--papel); }
   .stepper button {
     font: inherit; font-size: 1.4rem; line-height: 1; width: 46px; height: 46px; border: 0; background: none;
@@ -230,6 +288,7 @@
     .compare .track { border-bottom: 1px solid var(--linea); }
     .key .link-btn, .actions, .control, .chips, #s-intro, #s-q { display: none !important; }
     .decision { break-inside: avoid; }
+    details.decision .inside { display: block !important; }
     .key .logo-crema { display: none; }
     .key .logo-print { display: block !important; }
   }
@@ -240,17 +299,29 @@
 <!-- Intro -->
 <section class="screen active" id="s-intro" aria-labelledby="t-intro">
   <div class="wrap">
-    <img class="logo" src="assets/ekology-wordmark-crema.svg" alt="Ekology Analytics" width="136" height="55">
+    <div class="intro-grid">
+    <div class="col-a">
+    <img class="logo" src="assets/ekology-wordmark-crema.svg" alt="Ekology Analytics" width="200" height="80">
     <h1 id="t-intro">¿Cuánto ganas de verdad con un cliente que repite?</h1>
-    <p class="lead">Lo que te queda después de pagar materiales y comisiones. Responde cinco preguntas sobre tu negocio y te llevas:</p>
+    <p class="lead">Lo que te queda después de pagar materiales y comisiones.</p>
+    <div class="teaser" role="img" aria-label="Ejemplo: un servicio que te deja 20 euros y un cliente que vuelve cada mes y medio suman 160 euros en un año.">
+      <div class="t-stamps" id="t-stamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="t-sum" aria-hidden="true"><span class="t-num" id="t-num">160 €</span><span class="t-per" id="t-per">en un año</span></div>
+      <p class="t-cap">Ejemplo: un servicio que te deja 20 € y un cliente que vuelve cada mes y medio.</p>
+    </div>
+    </div>
+    <div class="col-b">
+    <p class="lead2">Responde cinco preguntas sobre tu negocio y te llevas:</p>
     <ul class="gets">
       <li><b>Tu cifra:</b> cuánto ganas de verdad con cada cliente que repite</li>
       <li><b>Si vale la pena un descuento</b> para que los clientes nuevos vuelvan, y de cuánto</li>
       <li><b>Si vale la pena una tarjeta de fidelidad,</b> y con qué premio</li>
       <li><b>Tu tope por cliente nuevo:</b> lo máximo que puedes gastar para atraer a uno sin perder dinero</li>
     </ul>
-    <button class="btn on-dark" id="start">Empezar</button>
+    <button class="btn on-dark" id="start">Calcula tu cifra</button>
     <p class="fine">Unos dos minutos, sin registrarte. Lo que escribes se queda en tu móvil u ordenador: no se guarda ni se envía a ningún sitio.</p>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -300,69 +371,101 @@
     <div class="decisions">
       <h2>Tres decisiones con ese número</h2>
 
-      <article class="decision" aria-labelledby="t-offer">
-        <h3 id="t-offer">¿Vale la pena un descuento para que vuelvan?</h3>
-        <p class="quiet">Un descuento en la <b>segunda</b> visita para todo cliente nuevo, por ejemplo «<span id="o-example"></span>».</p>
-        <div class="control">
-          <span id="l-offer">Descuento</span>
-          <div class="stepper" role="group" aria-labelledby="l-offer">
-            <button data-step="offer" data-d="-1" aria-label="Menos descuento">−</button>
-            <output id="o-d" aria-live="polite"></output>
-            <button data-step="offer" data-d="1" aria-label="Más descuento">+</button>
+      <details class="decision" open>
+        <summary>
+          <span class="q">¿Vale la pena un descuento para que vuelvan?</span>
+          <span class="gist" id="o-gist"></span>
+        </summary>
+        <div class="inside">
+          <p class="quiet">Un descuento en la <b>segunda</b> visita para todo cliente nuevo, por ejemplo «<span id="o-example"></span>».</p>
+          <div class="control">
+            <span id="l-offer">Descuento</span>
+            <div class="stepper" role="group" aria-labelledby="l-offer">
+              <button data-step="offer" data-d="-1" aria-label="Menos descuento">−</button>
+              <output id="o-d" aria-live="polite"></output>
+              <button data-step="offer" data-d="1" aria-label="Más descuento">+</button>
+            </div>
           </div>
-        </div>
-        <p class="answer" id="o-answer"></p>
-        <div class="todo">
-          <h3>Qué hacer este mes</h3>
-          <p>Prueba la oferta durante dos meses. Cuenta cuántos de cada 10 clientes nuevos vuelven y compáralo con los dos meses anteriores.</p>
-        </div>
-        <details>
-          <summary>Por qué sale esta cifra</summary>
-          <div class="body"><p>El descuento lo reciben todos los que vuelven, también los que habrían vuelto igual. Eso ya está contado. Aun así suele salir barato, porque solo te cuesta dinero cuando el cliente vuelve.</p></div>
-        </details>
-      </article>
-
-      <article class="decision" aria-labelledby="t-card">
-        <h3 id="t-card">¿Vale la pena una tarjeta de fidelidad?</h3>
-        <p class="quiet">Elige el premio y cada cuántas visitas lo das.</p>
-        <div class="chips" id="c-chips" role="group" aria-label="Premio"></div>
-        <div class="control">
-          <span id="l-n">Premio cada</span>
-          <div class="stepper" role="group" aria-labelledby="l-n">
-            <button data-step="n" data-d="-1" aria-label="Menos visitas">−</button>
-            <output id="c-n" aria-live="polite"></output>
-            <button data-step="n" data-d="1" aria-label="Más visitas">+</button>
+          <figure class="ba" id="o-fig">
+            <figcaption id="o-figcap"></figcaption>
+            <div class="ba-row">
+              <div class="ba-lab"><span>Ahora</span><span class="fig" id="o-before"></span></div>
+              <div class="ba-track" aria-hidden="true"><div class="ba-base" id="o-bar-before"></div></div>
+            </div>
+            <div class="ba-row">
+              <div class="ba-lab"><span>Con el descuento</span><span class="fig" id="o-after"></span></div>
+              <div class="ba-track" aria-hidden="true"><div class="ba-base" id="o-bar-after-base"></div><div class="ba-extra" id="o-bar-extra"></div></div>
+            </div>
+            <ul class="ba-key" aria-hidden="true"><li><i></i>Ya vuelven ahora</li><li><i class="x"></i>Los que tendría que traer el descuento</li></ul>
+          </figure>
+          <p class="answer" id="o-answer"></p>
+          <div class="todo">
+            <h3>Qué hacer este mes</h3>
+            <ol class="steps-list">
+              <li><b>Antes:</b> en tu agenda, mira los clientes nuevos de los dos últimos meses y cuenta cuántos han vuelto.</li>
+              <li><b>Durante:</b> ofrece el descuento a todos los clientes nuevos de los dos meses siguientes.</li>
+              <li><b>Después:</b> cuenta cuántos de esos clientes nuevos han vuelto.</li>
+            </ol>
+            <p id="o-check"></p>
           </div>
+          <details>
+            <summary>Por qué sale esta cifra</summary>
+            <div class="body"><p>El descuento lo reciben todos los que vuelven, también los que habrían vuelto igual. Eso ya está contado. Aun así suele salir barato, porque solo te cuesta dinero cuando el cliente vuelve.</p></div>
+          </details>
         </div>
-        <div class="stampcard" aria-hidden="true">
-          <div class="name">Tu tarjeta</div>
-          <div class="stamps" id="c-stamps"></div>
-          <div class="cap" id="c-cap"></div>
-        </div>
-        <p class="answer" id="c-answer"></p>
-        <p class="quiet" id="c-compare"></p>
-        <div class="todo">
-          <h3>Qué hacer este mes</h3>
-          <p>Si te animas, empieza con un premio pequeño: necesita muchas menos visitas para que valga la pena. Apunta cuántas veces vienen tus clientes fijos antes y después de empezar.</p>
-        </div>
-        <details>
-          <summary>Por qué no te decimos si funcionará</summary>
-          <div class="body"><p>Nadie sabe de antemano cuánto aumenta las visitas una tarjeta. Las cifras que publican las apps de fidelización vienen de ellas mismas y no dicen de dónde salen. Contamos el premio a precio completo, para no quedarnos cortos con lo que cuesta.</p></div>
-        </details>
-      </article>
+      </details>
 
-      <article class="decision" aria-labelledby="t-ads">
-        <h3 id="t-ads">¿Cuánto puedes gastar para atraer a un cliente nuevo?</h3>
-        <p class="answer">Como mucho <span class="fig" id="a-max"></span> por cliente nuevo. Si atraer a cada uno te cuesta más, pierdes dinero aunque llenes la agenda.</p>
-        <div class="todo">
-          <h3>Qué hacer este mes</h3>
-          <p id="a-todo"></p>
+      <details class="decision">
+        <summary>
+          <span class="q">¿Vale la pena una tarjeta de fidelidad?</span>
+          <span class="gist" id="c-gist"></span>
+        </summary>
+        <div class="inside">
+          <p class="quiet">Elige el premio y cada cuántas visitas lo das.</p>
+          <div class="chips" id="c-chips" role="group" aria-label="Premio"></div>
+          <div class="control">
+            <span id="l-n">Premio cada</span>
+            <div class="stepper" role="group" aria-labelledby="l-n">
+              <button data-step="n" data-d="-1" aria-label="Menos visitas">−</button>
+              <output id="c-n" aria-live="polite"></output>
+              <button data-step="n" data-d="1" aria-label="Más visitas">+</button>
+            </div>
+          </div>
+          <div class="stampcard" aria-hidden="true">
+            <div class="name">Tu tarjeta</div>
+            <div class="stamps" id="c-stamps"></div>
+            <div class="cap" id="c-cap"></div>
+          </div>
+          <p class="answer" id="c-answer"></p>
+          <p class="quiet" id="c-compare"></p>
+          <div class="todo">
+            <h3>Qué hacer este mes</h3>
+            <p>Si te animas, empieza con un premio pequeño y apunta cuántas veces vienen tus clientes fijos antes y después.</p>
+          </div>
+          <details>
+            <summary>Por qué no te decimos si funcionará</summary>
+            <div class="body"><p>Nadie sabe de antemano cuánto aumenta las visitas una tarjeta. Las cifras que publican las apps de fidelización vienen de ellas mismas y no dicen de dónde salen. Contamos el premio a precio completo, para no quedarnos cortos con lo que cuesta.</p></div>
+          </details>
         </div>
-        <details>
-          <summary>Por qué sale esta cifra</summary>
-          <div class="body"><p>Es lo que te deja de media un cliente nuevo: su primera visita más lo que vale un cliente fijo, multiplicado por la probabilidad de que vuelva.</p></div>
-        </details>
-      </article>
+      </details>
+
+      <details class="decision">
+        <summary>
+          <span class="q">¿Cuánto puedes gastar para atraer a un cliente nuevo?</span>
+          <span class="gist" id="a-gist"></span>
+        </summary>
+        <div class="inside">
+          <p class="answer">Hasta <span class="fig" id="a-max"></span> por cada cliente nuevo, una sola vez (no al mes). Si te cuesta más, podrías estar perdiendo dinero aunque llenes la agenda.</p>
+          <div class="todo">
+            <h3>Qué hacer este mes</h3>
+            <p id="a-todo"></p>
+          </div>
+          <details>
+            <summary>Por qué sale esta cifra</summary>
+            <div class="body"><p>Es lo que te deja de media un cliente nuevo: su primera visita más lo que vale un cliente fijo, multiplicado por la probabilidad de que vuelva.</p></div>
+          </details>
+        </div>
+      </details>
     </div>
 
     <div class="back-matter">
@@ -403,8 +506,8 @@
 <script>
 // ---------- Settings ----------
 // Instagram link for the closing call to action. Leave empty to hide it.
-const INSTAGRAM_URL = "https://www.instagram.com/ekology.data.consulting/";
-const INSTAGRAM_HANDLE = "@ekology.data.consulting";
+const INSTAGRAM_URL = "https://www.instagram.com/ekology.analytics/";
+const INSTAGRAM_HANDLE = "@ekology.analytics";
 
 // ---------- Questions ----------
 // Each option maps to a range [low, high].
@@ -421,10 +524,10 @@ const QUESTIONS = [
     title: "De lo que cobras por ese servicio, ¿qué parte se te va en materiales y en pagar a quien lo hace?",
     help: "Si lo haces tú, cuenta solo los materiales.",
     options: [
-      { label: "Casi nada", hint: "Lo hago yo y gasto pocos materiales", range: [0.10, 0.20] },
-      { label: "Una parte pequeña", hint: "Más o menos una cuarta parte", range: [0.20, 0.35] },
-      { label: "Más o menos la mitad", range: [0.40, 0.55] },
-      { label: "Más de la mitad", range: [0.55, 0.70] },
+      { label: "Casi nada", hint: "Entre el 10 y el 20 %. Lo hago yo y gasto pocos materiales", range: [0.10, 0.20] },
+      { label: "Una parte pequeña", hint: "Entre el 20 y el 35 %, más o menos una cuarta parte", range: [0.20, 0.35] },
+      { label: "Más o menos la mitad", hint: "Entre el 40 y el 55 %", range: [0.40, 0.55] },
+      { label: "Más de la mitad", hint: "Entre el 55 y el 70 %", range: [0.55, 0.70] },
       { label: "Prefiero poner las cifras", exact: true },
     ],
   },
@@ -648,8 +751,8 @@ function startResults() {
   const max = Math.max(...rows.map((r) => r.v));
   const times = M.VR.c / M.m.c;
   const takeaway = times >= 2
-    ? `Un cliente que repite te deja <span class="fig">${Math.round(times)}</span> veces lo que una visita.`
-    : `Con tus respuestas, un cliente que repite deja poco más que una visita: vienen poco o se quedan poco tiempo.`;
+    ? `Un cliente que repite te deja lo mismo que <span class="fig">${Math.round(times)}</span> clientes que vienen una sola vez.`
+    : `Con tus respuestas, un cliente que repite te deja poco más que uno que viene una sola vez: vienen poco o se quedan poco tiempo.`;
   $("#r-compare").innerHTML = `<h2>Por qué importa que vuelvan</h2>` + rows.map((r) => `
     <div class="row${r.soft ? " soft" : ""}">
       <div class="lab"><span>${r.label}</span><span class="fig">${eur(r.v)}</span></div>
@@ -679,6 +782,7 @@ function startResults() {
   }
 
   $("#a-max").textContent = eur(M.VN.c);
+  $("#a-gist").textContent = `Hasta ${eur(M.VN.c)} por cada cliente nuevo que consigas, una sola vez (no al mes).`;
   $("#a-todo").textContent = `Si pagas anuncios, promociones o una plataforma de reservas que cobra por cliente nuevo, divide lo que gastaste el mes pasado entre los clientes nuevos que llegaron por ahí. Si pasa de ${eur(M.VN.c)}, revisa ese gasto.`;
 
   $("#c-chips").innerHTML = `
@@ -695,15 +799,48 @@ function updateOffer() {
   $("#o-d").textContent = eur(offerD);
   $("#o-example").textContent = `${eur(offerD)} menos si reservas tu próxima cita antes de irte`;
   const be = offerBreakEven(M, offerD);
-  if (be === null) {
-    $("#o-answer").innerHTML = `Un descuento de ${eur(offerD)} es más de lo que vale un cliente fijo en la cifra «como mínimo». No vale la pena: prueba con menos.`;
+  const feasible = be !== null && M.p.hi + be <= 1;
+  if (!feasible) {
+    $("#o-check").textContent = "Compara las dos cifras: si después vuelven más, el descuento funciona.";
+    $("#o-fig").style.display = "none";
+    $("#o-gist").textContent = be === null
+      ? `No. Un descuento de ${eur(offerD)} te cuesta más de lo que ganas.`
+      : `No. Con un descuento de ${eur(offerD)} tendrían que volver más clientes de los que es realista.`;
+    $("#o-answer").innerHTML = be === null
+      ? `Un descuento de ${eur(offerD)} es más de lo que te deja un cliente fijo. No vale la pena: prueba con menos.`
+      : `Con tus respuestas, un descuento de ${eur(offerD)} tendría que hacer volver a muchos más clientes nuevos de los que es realista. Prueba con uno más pequeño.`;
     return;
   }
-  const per100 = be * 100;
-  const shown = per100 < 1 ? "menos de 1" : num1(Math.ceil(per100 * 10) / 10);
-  const feasible = M.p.hi + be <= 1;
-  $("#o-answer").innerHTML = `Vale la pena si consigue que vuelvan <span class="fig">${shown}</span> clientes más de cada 100 nuevos. ` +
-    (feasible ? "Es una prueba barata." : "Con tus respuestas es muy difícil llegar a eso: prueba con un descuento más pequeño.");
+  // Increase needed over the clients who already come back, compared with "now" like the other sections.
+  // be is extra returners per new client; dividing by today's return rate gives the relative increase.
+  const rel = be / M.p.l;
+  const pct = Math.max(1, Math.ceil(rel * 100 - 1e-9));
+  const howMuch = pct < 100 ? `un ${pct}\u00a0% más` : pct <= 105 ? "el doble" : "más del doble";
+  // Worked example with a round count she could find in her diary.
+  // Built from the rounded percentage shown, so the example and the figure always agree.
+  const B = [10, 20, 25, 50, 100].find((b) => (b * pct) / 100 >= 1) || 100;
+  const after = B + Math.ceil((B * pct) / 100 - 1e-9);
+  // Closing comment depends on how much the offer asks for (rough wording thresholds, not data).
+  const verdict = pct <= 10
+    ? "Como solo te cuesta dinero cuando el cliente vuelve, es una prueba barata."
+    : pct <= 25
+      ? "Es asumible, pero cuenta bien los resultados antes de dejarlo fijo."
+      : "Es mucho pedir: prueba con un descuento más pequeño.";
+  const lead = pct <= 10 ? "Sí." : pct <= 25 ? "Puede." : "Difícil.";
+  const what = `${howMuch} de clientes nuevos que ahora`;
+  // Before/after figure: same example counts as the text, one scale for both bars.
+  $("#o-fig").style.display = "";
+  $("#o-figcap").textContent = `Clientes nuevos que vuelven en dos meses (ejemplo con ${B})`;
+  $("#o-before").textContent = B;
+  $("#o-after").textContent = after;
+  $("#o-bar-before").style.width = `${(B / after) * 100}%`;
+  $("#o-bar-after-base").style.width = `${(B / after) * 100}%`;
+  $("#o-bar-extra").style.width = `${((after - B) / after) * 100}%`;
+  $("#o-check").textContent = `Compara las dos cifras. Si antes volvieron ${B} clientes, después tendrían que volver al menos ${after} clientes para que el descuento valga la pena.`;
+  $("#o-gist").textContent = `${lead} Un descuento de ${eur(offerD)} vale la pena si te vuelven ${what}.`;
+  $("#o-answer").innerHTML = `Vale la pena si te vuelven <span class="fig">${howMuch}</span> de clientes nuevos que ahora. ` +
+    `Por ejemplo, si en dos meses te volvían ${B} clientes, con el descuento tendrían que volverte ${after} clientes. ` +
+    (M.unknownRet ? "Es una cifra aproximada, porque no sabes cuántos te vuelven ahora. " : "") + verdict;
 }
 
 function updateCard() {
@@ -724,10 +861,17 @@ function updateCard() {
 
   const lb = loyaltyBreakEven(M, cardN, cardR);
   if (lb === null) {
+    $("#c-gist").textContent = `No. Un premio de ${eur(cardR)} cada ${cardN} visitas te cuesta más de lo que ganas.`;
     $("#c-answer").innerHTML = `Con esta tarjeta regalas más de lo que te deja cada visita. No vale la pena nunca, vengan lo que vengan. Prueba con un premio más pequeño o con más visitas.`;
   } else {
-    const pct = Math.round((lb.extra / lb.f) * 100);
-    $("#c-answer").innerHTML = `Vale la pena si cada cliente fijo viene <span class="fig">${num1(lb.extra)}</span> veces más al año: de ${num1(lb.f)} a ${num1(lb.f + lb.extra)} visitas, un ${pct}\u00a0% más.`;
+    const now = Math.round(lb.f), after = Math.round(lb.f + lb.extra);
+    $("#c-gist").textContent = lb.extra < 1
+      ? `Un premio de ${eur(cardR)} cada ${cardN} visitas vale la pena con muy poco: menos de una visita más al año por cliente fijo.`
+      : `Un premio de ${eur(cardR)} cada ${cardN} visitas vale la pena si cada cliente fijo viene ${num1(lb.extra)} veces más al año que ahora.`;
+    $("#c-answer").innerHTML = lb.extra < 1
+      ? `Vale la pena si cada cliente fijo viene <span class="fig">menos de una vez más</span> al año que ahora.`
+      : `Vale la pena si cada cliente fijo viene <span class="fig">${num1(lb.extra)} veces más</span> al año que ahora.` +
+        (after > now ? ` Según tus respuestas, ahora viene unas ${now} veces al año: con la tarjeta tendría que venir unas ${after}.` : "");
   }
 
   // Compare with the other preset reward at the same N
@@ -736,7 +880,9 @@ function updateCard() {
   const otherName = other === rewardFree ? "un servicio gratis" : `un detalle de ${eur(other || 0)}`;
   $("#c-compare").textContent = other === null ? "" : ob === null
     ? `Con ${otherName} no valdría la pena nunca.`
-    : `Con ${otherName} harían falta ${num1(ob.extra)} visitas más al año.`;
+    : ob.extra < 1
+      ? `Con ${otherName}, bastaría con menos de una visita más al año por cliente.`
+      : `Con ${otherName}, harían falta ${num1(ob.extra)} visitas más al año por cliente.`;
 }
 
 document.querySelectorAll("[data-step]").forEach((b) =>
@@ -750,6 +896,29 @@ document.querySelectorAll("[data-step]").forEach((b) =>
       updateCard();
     }
   }));
+
+// Mark every "Qué hacer este mes" box with a small calendar-and-tick icon.
+document.querySelectorAll(".todo h3").forEach((h) => h.insertAdjacentHTML("afterbegin",
+  `<svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="#1F4A3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+     <rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2.5v3M13.5 2.5v3M7 12.8l2 2 4-4"/></svg>`));
+
+// Intro teaser: the example stamp card fills visit by visit while the total adds up. Runs once; static if reduced motion.
+(function teaser() {
+  const stamps = document.querySelectorAll("#t-stamps i");
+  const num = $("#t-num"), per = $("#t-per");
+  const finish = () => { stamps.forEach((s) => s.classList.add("on")); num.textContent = eur(160); per.textContent = "en un año"; };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finish(); return; }
+  stamps.forEach((s) => s.classList.remove("on"));
+  num.textContent = eur(0); per.textContent = "0 visitas";
+  let i = 0;
+  setTimeout(function tick() {
+    stamps[i].classList.add("on");
+    i++;
+    num.textContent = eur(20 * i);
+    per.textContent = i === stamps.length ? "en un año" : `${i} ${i === 1 ? "visita" : "visitas"}`;
+    if (i < stamps.length) setTimeout(tick, 380);
+  }, 600);
+})();
 
 if (INSTAGRAM_URL) {
   $("#footer-link").innerHTML = `¿Quieres más ideas así para tu negocio? Síguenos en Instagram: <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener">${INSTAGRAM_HANDLE}</a>`;
